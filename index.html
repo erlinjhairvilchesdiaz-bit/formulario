@@ -1,0 +1,128 @@
+<!doctype html>
+
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Heladería - Registrar Pedidos</title>
+
+  <!-- Google Font -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Style -->
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo">
+          <!-- simple ice cream svg -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M12 2C10 6 6 8 6 11a6 6 0 0012 0c0-3-4-5-6-9z" fill="#FFD1DC"/>
+            <path d="M8 14l4 6 4-6" fill="#FDEBD0"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Heladería</div>
+          <div class="brand-sub">Pedido rápido</div>
+        </div>
+      </div>
+
+```
+  <nav class="top-nav" role="navigation" aria-label="Navegación principal">
+    <button id="nav-register" class="nav-btn active" aria-controls="register-view">Registrar</button>
+    <button id="nav-orders"  class="nav-btn" aria-controls="orders-view">Pedidos</button>
+  </nav>
+</header>
+
+<main class="app-main">
+  <!-- REGISTER VIEW -->
+  <section id="register-view" class="view active" aria-live="polite">
+    <form id="order-form" class="card form-card" autocomplete="off">
+      <h2 class="section-title">Registrar pedido</h2>
+
+      <label class="form-label">Número de mesa</label>
+      <select id="mesa" class="input" required></select>
+
+      <label class="form-label">Categoría</label>
+      <select id="categoria" class="input" required>
+        <option value="">-- Selecciona categoría --</option>
+      </select>
+
+      <label class="form-label">Tipo (subcategoría)</label>
+      <select id="subcategoria" class="input" required>
+        <option value="">-- Selecciona tipo --</option>
+      </select>
+
+      <div id="flavor-section" class="form-block hidden">
+        <label class="form-label">Sabor (elige 1)</label>
+        <div id="sabores" class="options-group"></div>
+      </div>
+
+      <div class="form-block">
+        <label class="form-label">Salsas (opcional)</label>
+        <div id="salsas" class="options-group"></div>
+      </div>
+
+      <div class="form-block">
+        <label class="form-label">Toppings (opcional)</label>
+        <div id="toppings" class="options-group"></div>
+      </div>
+
+      <div class="inline-row">
+        <div class="inline-col">
+          <label class="form-label">Cantidad</label>
+          <input id="cantidad" class="input" type="number" min="1" value="1" />
+        </div>
+        <div class="inline-col">
+          <label class="form-label">Precio (S/)</label>
+          <input id="precio" class="input" type="number" min="0" step="0.01" value="0.00" />
+        </div>
+      </div>
+
+      <label class="form-label">Nota (ej: sin maní)</label>
+      <textarea id="nota" class="input textarea" rows="2" placeholder="Notas para cocina"></textarea>
+
+      <div class="form-actions">
+        <button id="btn-register" class="btn primary" type="submit">Registrar pedido</button>
+        <button id="btn-clear" class="btn ghost" type="button">Limpiar</button>
+      </div>
+
+      <div id="order-summary" class="summary card muted">
+        <strong>Resumen</strong>
+        <div id="summary-content" class="summary-content">Completa los campos para ver el resumen.</div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ORDERS VIEW -->
+  <section id="orders-view" class="view" aria-live="polite">
+    <div class="card">
+      <div class="orders-header">
+        <h2 class="section-title">Pedidos registrados</h2>
+        <div>
+          <button id="btn-refresh" class="btn small">Actualizar</button>
+          <button id="btn-clear-all" class="btn danger small">Limpiar todos</button>
+        </div>
+      </div>
+      <div id="orders-list" class="orders-list">
+        <!-- pedidos se inyectan aquí -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <small>App local · Datos guardados en el equipo · Heladería moderna</small>
+</footer>
+```
+
+  </div>
+
+  <script src="app.js" type="module"></script>
+
+</body>
+</html>
