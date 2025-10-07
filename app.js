@@ -348,13 +348,14 @@ setTimeout(() => t.remove(), 260);
 }
 
 function escapeHtml(str = '') {
-return str.replace(/[&<>"']/g, (m) => ({
-'&': '&',
-'<': '<',
-'>': '>',
-'"': '"',
-"'": ''
-}[m]));
+  const map = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return str.replace(/[&<>"']/g, (m) => map[m]);
 }
 
 function showView(name) {
@@ -403,4 +404,5 @@ renderOrders();
 }
 
 start();
+
 
