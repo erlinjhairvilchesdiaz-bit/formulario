@@ -296,7 +296,7 @@ el.innerHTML = `       <div class="order-meta">         <div><strong>${order.mes
 const btnDone = el.querySelector('.toggle-status');
 const btnDelete = el.querySelector('.delete-order');
 
-```
+
 btnDone.addEventListener('click', async () => {
   const newStatus = order.status === 'pendiente' ? 'preparado' : 'pendiente';
   await idb.update(order.id, { status: newStatus });
@@ -312,7 +312,7 @@ btnDelete.addEventListener('click', async () => {
 });
 
 ordersList.appendChild(el);
-```
+
 
 });
 }
@@ -403,3 +403,4 @@ renderOrders();
 }
 
 start();
+
